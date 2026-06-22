@@ -204,7 +204,7 @@ class SeriesCommon(Pane):
 
         df['time'] = pd.to_datetime(df['time']).dt.tz_localize(None).astype('datetime64[ns]')
 
-        df['time'] = df['time'].astype('int64') // 10**9
+        df['time'] = df['time'].astype('int64') / 10**9
         return df
 
     def _series_datetime_format(self, series: pd.Series, exclude_lowercase=None):
